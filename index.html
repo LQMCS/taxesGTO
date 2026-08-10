@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#10211e" />
+    <title>Range Lab | 德州扑克 GTO 训练</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Range Lab 首页"><span class="brand-mark">R</span><span>RANGE <b>LAB</b></span></a>
+        <div class="blind-box"><span>BLINDS</span><strong>$5 / $10</strong></div>
+      </header>
+
+      <section class="hero" id="top">
+        <p class="eyebrow">POSTFLOP STRATEGY DESK</p>
+        <h1>从翻前，打到河牌。</h1>
+        <p>选择牌局、人数、手牌和公共牌，查看一条可执行的均衡策略参考。</p>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setup-title">
+        <div class="panel-heading"><p class="section-label">01 / GAME SETUP</p><span id="structure-note">NLHE · 100 BB</span></div>
+        <h2 id="setup-title">牌局结构</h2>
+        <div class="segmented" role="group" aria-label="选择牌局类型">
+          <button class="segment active" data-game="regular" type="button">常规局</button>
+          <button class="segment" data-game="shortdeck" type="button">短牌 1v1</button>
+        </div>
+        <div class="table-options" id="table-options" aria-label="选择常规局人数">
+          <button class="table-option active" data-players="6" type="button">6<span>人桌</span></button>
+          <button class="table-option" data-players="7" type="button">7<span>人桌</span></button>
+          <button class="table-option" data-players="8" type="button">8<span>人桌</span></button>
+          <button class="table-option" data-players="9" type="button">9<span>人桌</span></button>
+        </div>
+        <p class="helper-text" id="game-help">常规局使用 52 张牌与标准同花顺规则。有效筹码固定为 $1,000。</p>
+      </section>
+
+      <section class="hand-card" aria-labelledby="hand-title">
+        <div class="panel-heading"><p class="section-label">02 / YOUR HAND</p><span>SUIT REQUIRED</span></div>
+        <h2 id="hand-title">你的起手牌</h2>
+        <div class="hand-picker" id="hand-picker" aria-label="选择你的两张手牌"></div>
+        <div class="hand-display">
+          <div class="hand-cards" id="hand-cards" aria-label="已选择的起手牌"></div>
+          <div class="hand-summary"><span id="hand-name">A5s</span><small id="hand-description">A5 同花</small></div>
+        </div>
+      </section>
+
+      <section class="street-card" aria-labelledby="street-title">
+        <div class="panel-heading"><p class="section-label">03 / HAND LINE</p><span id="pot-label">底池 $25</span></div>
+        <div class="street-tabs" role="tablist" aria-label="选择街道">
+          <button class="street-tab active" data-street="preflop" role="tab" type="button"><span>翻前</span><small>Preflop</small></button>
+          <button class="street-tab" data-street="flop" role="tab" type="button"><span>翻牌</span><small>Flop</small></button>
+          <button class="street-tab" data-street="turn" role="tab" type="button"><span>转牌</span><small>Turn</small></button>
+          <button class="street-tab" data-street="river" role="tab" type="button"><span>河牌</span><small>River</small></button>
+        </div>
+        <div class="position-row" id="position-row" aria-label="英雄位置"></div>
+        <div class="opponent-bet" aria-label="其他玩家下注">
+          <label>下注玩家<select id="aggressor" aria-label="下注玩家"></select></label>
+          <label><span id="opponent-bet-label">对手开池额</span><input id="opponent-bet" type="number" min="0" step="5" value="0" inputmode="decimal" aria-label="其他玩家下注额" /></label>
+        </div>
+        <div class="board-area" id="board-area">
+          <div class="board-header"><h2 id="street-title">翻前 / Preflop 决策</h2><span id="board-instruction">先设置你的起手牌和位置</span></div>
+          <div class="board-cards" id="board-cards" aria-label="公共牌"></div>
+          <div class="board-suit-picker" id="board-suit-picker" aria-label="选择公共牌花色"></div>
+          <div class="rank-picker" id="rank-picker" aria-label="选择公共牌点数"></div>
+        </div>
+      </section>
+
+      <section class="strategy-card" aria-labelledby="strategy-title">
+        <div class="strategy-head"><div><p class="section-label">STRATEGY REFERENCE</p><h2 id="strategy-title">翻前行动</h2></div><span class="confidence" id="strategy-tag">核心策略</span></div>
+        <p class="strategy-summary" id="strategy-summary"></p>
+        <div class="frequency"><span>主要频率</span><div class="frequency-track"><i id="frequency-bar"></i></div><strong id="frequency-value">--</strong></div>
+        <div class="equity-panel" aria-live="polite">
+          <div><span>权益估算</span><strong id="equity-value">计算中</strong></div>
+          <p id="equity-detail">将根据当前起手牌与公共牌模拟胜率。</p>
+        </div>
+        <div class="actions" id="actions" aria-label="可选行动"></div>
+        <p class="feedback" id="feedback" aria-live="polite">选择行动以比较当前节点的策略。</p>
+        <p class="method-note">策略为教学型均衡参考，基于筹码深度、位置和牌面纹理生成；不替代专用求解器。</p>
+      </section>
+
+      <section class="line-card"><span class="line-index">LINE</span><div><p class="section-label">CURRENT PATH</p><p id="line-summary">CO 首开，等待进入翻后。</p></div></section>
+      <footer>RANGE LAB <span>•</span> TRAIN WITH INTENTION</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
